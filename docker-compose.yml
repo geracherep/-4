@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  db:
+    container_name: db
+    image: postgres:16
+    environment:
+      POSTGRES_DB: db
+      POSTGRES_USER: sa
+      POSTGRES_PASSWORD: ChangeThisPassword!
+    ports:
+      - "1433:5432"
+    networks:
+      - application
+
+  adminer:
+    container_name: adminer
+    image: adminer
+    restart: always
+    ports:
+        - 5000:8080
+    networks:
+        - application
+
+networks:
+  application:
+    driver: bridge
